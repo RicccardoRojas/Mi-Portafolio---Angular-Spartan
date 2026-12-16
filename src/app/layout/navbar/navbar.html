@@ -1,0 +1,57 @@
+<header class="sticky top-0 z-50 border-b border-border bg-background/80 backdrop-blur">
+    <nav class="container flex h-16 items-center justify-between">
+        <a href="#inicio" class="text-base font-semibold">{{ profile.short_name }}</a>
+
+        <ul class="hidden items-center gap-6 md:flex">
+            @for (link of links; track link.href) {
+                <li>
+                    <a
+                        [href]="link.href"
+                        class="text-sm text-muted-foreground transition-colors hover:text-foreground"
+                    >
+                        {{ link.label }}
+                    </a>
+                </li>
+            }
+        </ul>
+
+        <div class="flex items-center gap-2">
+            <button
+                type="button"
+                (click)="theme.toggle()"
+                class="rounded-md px-3 py-2 text-sm hover:bg-accent"
+                [attr.aria-label]="
+                    theme.mode() === 'dark' ? 'Activar modo claro' : 'Activar modo oscuro'
+                "
+            >
+                {{ theme.mode() === 'dark' ? '☀️' : '🌙' }}
+            </button>
+
+            <button
+                type="button"
+                (click)="menuOpen.set(!menuOpen())"
+                class="rounded-md px-3 py-2 text-sm hover:bg-accent md:hidden"
+                aria-label="Abrir menú"
+                [attr.aria-expanded]="menuOpen()"
+            >
+                ☰
+            </button>
+        </div>
+    </nav>
+
+    @if (menuOpen()) {
+        <ul class="container flex flex-col gap-1 border-t border-border py-2 md:hidden">
+            @for (link of links; track link.href) {
+                <li>
+                    <a
+                        [href]="link.href"
+                        (click)="menuOpen.set(false)"
+                        class="block rounded-md px-3 py-2 text-sm hover:bg-accent"
+                    >
+                        {{ link.label }}
+                    </a>
+                </li>
+            }
+        </ul>
+    }
+</header>

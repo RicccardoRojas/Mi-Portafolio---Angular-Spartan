@@ -1,0 +1,22 @@
+<section id="habilidades" class="py-20">
+    <div class="container">
+        <h2 class="text-3xl font-bold">Habilidades</h2>
+        <p class="mt-2 text-muted-foreground">Tecnologías y herramientas con las que trabajo.</p>
+
+        <div class="mt-10 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+            @for (group of groups; track group.category) {
+                <hlm-card>
+                    <hlm-card-header>
+                        <h3 hlmCardTitle>{{ group.category }}</h3>
+                    </hlm-card-header>
+
+                    <div hlmCardContent class="flex flex-wrap gap-2">
+                        @for (item of group.items; track item) {
+                            <span hlmBadge variant="secondary">{{ item }}</span>
+                        }
+                    </div>
+                </hlm-card>
+            }
+        </div>
+    </div>
+</section>

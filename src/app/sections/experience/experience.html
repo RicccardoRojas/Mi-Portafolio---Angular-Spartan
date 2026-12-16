@@ -1,0 +1,30 @@
+<section id="experiencia" class="py-20">
+    <div class="container">
+        <h2 class="text-3xl font-bold">Experiencia</h2>
+
+        <ol class="mt-10 space-y-10 border-l border-border pl-6">
+            @for (item of items; track item.company + item.period) {
+                <li class="relative">
+                    <span
+                        class="absolute top-2 -left-[1.9rem] size-3 rounded-full border-2 border-background bg-primary"
+                    ></span>
+
+                    <p class="text-sm text-muted-foreground">{{ item.period }}</p>
+                    <h3 class="mt-1 text-lg font-semibold">{{ item.role }} · {{ item.company }}</h3>
+
+                    <ul class="mt-3 list-disc space-y-1 pl-5 text-muted-foreground">
+                        @for (achievement of item.achievements; track $index) {
+                            <li>{{ achievement }}</li>
+                        }
+                    </ul>
+
+                    <div class="mt-4 flex flex-wrap gap-2">
+                        @for (tag of item.tags; track tag) {
+                            <span hlmBadge variant="outline">{{ tag }}</span>
+                        }
+                    </div>
+                </li>
+            }
+        </ol>
+    </div>
+</section>

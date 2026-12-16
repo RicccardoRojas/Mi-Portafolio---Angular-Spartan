@@ -1,0 +1,12 @@
+<section id="sobre-mi" class="py-20">
+    <div class="container">
+        <h2 class="text-3xl font-bold">Sobre mí</h2>
+        <div
+            class="mt-6 max-w-2xl space-y-4 leading-7 text-muted-foreground [&_strong]:font-semibold [&_strong]:text-foreground"
+        >
+            @for (paragraph of profile.about; track $index) {
+                <p [innerHTML]="paragraph"></p>
+            }
+        </div>
+    </div>
+</section>

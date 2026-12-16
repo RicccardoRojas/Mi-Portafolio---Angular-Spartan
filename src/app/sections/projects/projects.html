@@ -1,0 +1,49 @@
+<section id="proyectos" class="py-20">
+    <div class="container">
+        <h2 class="text-3xl font-bold">Proyectos</h2>
+        <p class="mt-2 text-muted-foreground">Algunos de los proyectos en los que he trabajado.</p>
+
+        <div class="mt-10 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+            @for (project of projects; track project.title) {
+                <hlm-card>
+                    <hlm-card-header>
+                        <h3 hlmCardTitle>{{ project.title }}</h3>
+                        <p hlmCardDescription>{{ project.description }}</p>
+                    </hlm-card-header>
+
+                    <div hlmCardContent class="flex flex-wrap gap-2">
+                        @for (tag of project.tags; track tag) {
+                            <span hlmBadge variant="secondary">{{ tag }}</span>
+                        }
+                    </div>
+
+                    <hlm-card-footer class="gap-2">
+                        @if (project.repoUrl) {
+                            <a
+                                hlmBtn
+                                variant="outline"
+                                size="sm"
+                                [href]="project.repoUrl"
+                                target="_blank"
+                                rel="noopener noreferrer"
+                            >
+                                Código
+                            </a>
+                        }
+                        @if (project.demoUrl) {
+                            <a
+                                hlmBtn
+                                size="sm"
+                                [href]="project.demoUrl"
+                                target="_blank"
+                                rel="noopener noreferrer"
+                            >
+                                Demo
+                            </a>
+                        }
+                    </hlm-card-footer>
+                </hlm-card>
+            }
+        </div>
+    </div>
+</section>
